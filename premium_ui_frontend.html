@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibra.V.O PRO - استوديو معالجة وبث الأصوات العصبي بالدارجة المغربية</title>
+    
+    <!-- CSS الأساسية و Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PDF.js للمعلجة الحقيقية لملفات PDF والوثائق -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151f32',
+                            950: '#030712',
+                        },
+                        morocco: {
+                            red: '#c1272d',
+                            green: '#006233',
+                            gold: '#d4af37',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #0f172a 0%, #030712 100%);
+            min-height: 100vh;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #030712;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #006233;
+        }
+        .speech-highlight {
+            background: linear-gradient(90deg, rgba(0, 98, 51, 0.25) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-right: 4px solid #006233;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes wavePulse {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.6); }
+        }
+        .logo-wave-1 { animation: wavePulse 1.2s infinite ease-in-out; transform-origin: center; }
+        .logo-wave-2 { animation: wavePulse 1.2s infinite ease-in-out 0.3s; transform-origin: center; }
+        .logo-wave-3 { animation: wavePulse 1.2s infinite ease-in-out 0.6s; transform-origin: center; }
+    </style>
+</head>
+<body class="text-slate-100 overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800/80 bg-slate-950/95 backdrop-blur-md sticky top-0 z-50 shadow-lg shadow-black/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <div class="flex items-center space-x-4 space-x-reverse cursor-pointer group" onclick="resetToHome()">
+                <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-morocco-red via-slate-900 to-morocco-green p-[2px] shadow-lg shadow-emerald-950/30 transition-all duration-300 group-hover:scale-105">
+                    <div class="w-full h-full bg-slate-950 rounded-2xl flex items-center justify-center overflow-hidden">
+                        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="18" y="10" width="4" height="14" rx="2" fill="url(#logoGrad)" />
+                            <path class="logo-wave-1" d="M12 14V20" stroke="#c1272d" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="logo-wave-2" d="M28 14V20" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="logo-wave-3" d="M8 16V18" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="logo-wave-3" d="M32 16V18" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M14 18C14 21.3137 16.6863 24 20 24C23.3137 24 26 21.3137 26 18" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M20 24V29" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M16 29H24" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="logoGrad" x1="18" y1="10" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38bdf8"/>
+                                    <stop offset="1" stop-color="#006233"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="absolute -top-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-morocco-gold animate-ping"></span>
+                    <span class="absolute -top-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-morocco-gold"></span>
+                </div>
+                
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-2xl font-black tracking-tight bg-gradient-to-r from-morocco-gold via-slate-100 to-emerald-400 bg-clip-text text-transparent font-sans group-hover:from-emerald-400 group-hover:to-morocco-gold transition-all duration-500">
+                            Ibra.V.O <span class="text-xs text-emerald-400 font-bold border border-emerald-500/30 px-1.5 py-0.2 rounded-md bg-emerald-500/10">PRO</span>
+                        </h1>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">البوابة الفنية والإنتاجية الأكثر أماناً وحصانة للمعالجة الصوتية بالدارجة</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span id="engineStatusBadge" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-inner">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2 ml-1.5 animate-ping"></span>
+                    خادم البوابة محصّن (SaaS Proxy Active)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+        
+        <!-- Welcome Banner / Telemetry Dashboard -->
+        <div class="relative bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-8 overflow-hidden shadow-2xl">
+            <div class="absolute right-0 top-0 -mt-12 -mr-12 w-48 h-48 bg-morocco-green/10 rounded-full blur-3xl"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold tracking-wider text-morocco-gold bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">منصة الويب المتطورة والآمنة لعام 2026</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-4 mb-2">معالجة آمنة مستمرة وتطهير تلقائي للذاكرة (RAM)</h2>
+                    <p class="text-slate-300 leading-relaxed text-sm">
+                        تمت إعادة هندسة المعالجة تماماً: تُبث وتُشغل الأجزاء فور توليدها، ويتم الحفاظ التام والآمن على تقدم التوليد عبر <strong class="text-emerald-400">IndexedDB Resume Engine</strong> لاستكمال العمل والتعافي عند انقطاع الخدمة أو إعادة تحميل الصفحة.
+                    </p>
+                </div>
+                
+                <!-- لوحة الأداء الفني الحقيقي (Telemetry Monitor) -->
+                <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl min-w-[260px] flex flex-col gap-2 shadow-inner">
+                    <h3 class="text-xs font-bold text-slate-400 border-b border-slate-800 pb-2 mb-1 flex items-center justify-between">
+                        <span><i class="fa-solid fa-microchip text-morocco-gold"></i> مراقب الأداء الفني</span>
+                        <span class="text-[9px] text-emerald-400 font-mono">Real-Time</span>
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                            <span class="text-slate-500 block text-[10px]">استهلاك الذاكرة:</span>
+                            <span id="stat-memory" class="font-bold text-slate-300">مستقر (~1.2MB)</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[10px]">سرعة البث المتوسطة:</span>
+                            <span id="stat-speed" class="font-bold text-slate-300">0 حرف/ث</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[10px]">المهام بالانتظار:</span>
+                            <span id="stat-queue-length" class="font-bold text-slate-300">0 مهام</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[10px]">زمن الاستجابة:</span>
+                            <span id="stat-latency" class="font-bold text-emerald-400">0ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Panel -->
+            <div class="lg:col-span-7 space-y-6 flex flex-col">
+                
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3 backdrop-blur-sm">
+                    <div class="flex items-center gap-2">
+                        <button onclick="openNewProjectModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> مشروع جديد
+                        </button>
+                        <button onclick="openProjectsListModal()" class="bg-slate-950 hover:bg-slate-850 text-slate-300 text-xs font-bold px-3 py-2 rounded-xl border border-slate-800 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-folder-open"></i> إدارة المشاريع (<span id="projectsCount">0</span>)
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <label for="import-file" class="bg-slate-950 hover:bg-slate-850 text-slate-400 hover:text-white text-xs font-bold px-3 py-2 rounded-xl border border-slate-800 cursor-pointer transition flex items-center gap-1.5" title="قراءة حقيقية لملفات PDF, TXT">
+                            <i class="fa-solid fa-file-import"></i> استيراد ملف (PDF / TXT)
+                            <input type="file" id="import-file" accept=".txt,.pdf" class="hidden" onchange="handleFileImport(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Text Editor -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-sm relative flex-1 flex flex-col min-h-[420px]">
+                    <div class="flex items-center justify-between mb-4">
+                        <label for="tts-text" class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-fancy text-emerald-400"></i>
+                            محرر النص ومراقب الطول (دعم كامل حتى 30,000+ حرف)
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <span id="word-counter" class="text-xs font-mono text-emerald-400 bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">الكلمات: 0</span>
+                            <span id="char-counter" class="text-xs font-mono text-slate-400 bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">الحروف: 0</span>
+                        </div>
+                    </div>
+                    
+                    <textarea id="tts-text" rows="11"
+                        class="w-full flex-1 bg-slate-950 border border-slate-800 rounded-2xl p-4 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-morocco-green focus:border-transparent custom-scrollbar text-base resize-none leading-relaxed text-right"
+                        placeholder="اكتب أو قم بلصق السيناريو الطويل الخاص بك بالدارجة المغربية هنا..."
+                        oninput="onTextChanged()"></textarea>
+                    
+                    <div class="flex items-center gap-2 mt-3 mb-2 flex-wrap">
+                        <button onclick="cleanTextDarija()" class="text-[11px] bg-slate-950 hover:bg-slate-850 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> تصفية وتنظيف النص التلقائي
+                        </button>
+                        <button onclick="enhancePunctuation()" class="text-[11px] bg-slate-950 hover:bg-slate-850 text-amber-400 border border-amber-500/20 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-quote-right"></i> ضبط علامات الترقيم والتنفس الطبيعي
+                        </button>
+                    </div>
+
+                    <div class="mt-2 pt-3 border-t border-slate-800/80">
+                        <span class="text-xs font-medium text-slate-400 block mb-2">قوالب الدارجة المغربية سريعة الإطلاق:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="applyPreset('ad_long')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700/50 transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn text-morocco-gold"></i> إعلان ترويجي مغربي
+                            </button>
+                            <button onclick="applyPreset('story_long')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700/50 transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-open text-emerald-400"></i> سرد قصة شعبية مشوقة
+                            </button>
+                            <button onclick="clearText()" class="text-xs bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 px-3 py-1.5 rounded-lg border border-rose-900/30 transition-all mr-auto flex items-center gap-1">
+                                <i class="fa-solid fa-trash"></i> مسح كامل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customization Options -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-sm space-y-6">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-300 mb-4 flex items-center justify-between gap-2">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-user-gear text-emerald-400"></i>
+                                اختر النبرة والمعلق الصوتي العصبي
+                            </span>
+                        </h3>
+
+                        <!-- Voice Cards Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Voice 1 -->
+                            <div onclick="selectVoice('Zephyr', 'female')" id="v-Zephyr" class="voice-card cursor-pointer border border-slate-800 bg-slate-950 p-4 rounded-2xl flex items-center justify-between transition-all hover:border-emerald-500/50 hover:bg-slate-900/25">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center relative group">
+                                        <i class="fa-solid fa-user-tie text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">أمينة</h4>
+                                        <p class="text-xs text-slate-400">نسائي شبابي معبر للترويج</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-pink-500/10 text-pink-400 px-2 py-0.5 rounded font-bold">إعلان</span>
+                            </div>
+
+                            <!-- Voice 2 -->
+                            <div onclick="selectVoice('Puck', 'male')" id="v-Puck" class="voice-card cursor-pointer border border-slate-800 bg-slate-950 p-4 rounded-2xl flex items-center justify-between transition-all hover:border-emerald-500/50 hover:bg-slate-900/25">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center relative group">
+                                        <i class="fa-solid fa-user-clock text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">رشيد</h4>
+                                        <p class="text-xs text-slate-400">صوت رجالي تفاعلي وحيوي</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded font-bold">ترفيهي</span>
+                            </div>
+
+                            <!-- Voice 3 -->
+                            <div onclick="selectVoice('Charon', 'male')" id="v-Charon" class="voice-card cursor-pointer border border-slate-800 bg-slate-950 p-4 rounded-2xl flex items-center justify-between transition-all hover:border-emerald-500/50 hover:bg-slate-900/25">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center relative group">
+                                        <i class="fa-solid fa-user-shield text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">إدريس</h4>
+                                        <p class="text-xs text-slate-400">رجالي عميق ومتوازن</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold">وثائقي</span>
+                            </div>
+
+                            <!-- Voice 4 -->
+                            <div onclick="selectVoice('Kore', 'female')" id="v-Kore" class="voice-card cursor-pointer border border-slate-800 bg-slate-950 p-4 rounded-2xl flex items-center justify-between transition-all hover:border-emerald-500/50 hover:bg-slate-900/25">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center relative group">
+                                        <i class="fa-solid fa-user-graduate text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">سلمى</h4>
+                                        <p class="text-xs text-slate-400">نسائي هادئ ومتأني</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded font-bold">سردي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emotional Styles & Audio Processing Parameters -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-400 block mb-2.5">الأسلوب التعبيري العاطفي:</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="selectEmotion('cheerful')" id="e-cheerful" class="emotion-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-face-laugh-beam text-yellow-400"></i> حماسي وإعلاني
+                                </button>
+                                <button onclick="selectEmotion('calm')" id="e-calm" class="emotion-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-face-smile text-blue-400"></i> هادئ ومتزن
+                                </button>
+                                <button onclick="selectEmotion('whispering')" id="e-whispering" class="emotion-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-face-grin text-purple-400"></i> هامس ودرامي
+                                </button>
+                                <button onclick="selectEmotion('fast')" id="e-fast" class="emotion-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-gauge-high text-emerald-400"></i> سريع جداً
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Real Pitch Shifting & Rate Scaling -->
+                        <div class="space-y-4 bg-slate-950/40 p-4 rounded-2xl border border-slate-800/80 text-xs">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300 font-semibold"><i class="fa-solid fa-play-speed text-emerald-400 mr-1"></i> سرعة معالجة وتدفق الصوت</span>
+                                    <span id="speedVal" class="font-mono bg-slate-900 px-2 py-0.5 rounded text-emerald-400 font-bold">1.0x</span>
+                                </div>
+                                <input type="range" id="speechRate" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updateSliders()" class="w-full accent-morocco-green h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300 font-semibold"><i class="fa-solid fa-arrows-up-down text-emerald-400 mr-1"></i> حدة التردد والنطق (Pitch Shift)</span>
+                                    <span id="pitchVal" class="font-mono bg-slate-900 px-2 py-0.5 rounded text-emerald-400 font-bold">طبيعي (1.0)</span>
+                                </div>
+                                <input type="range" id="speechPitch" min="0.5" max="1.5" step="0.05" value="1.0" oninput="updateSliders()" class="w-full accent-morocco-green h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نظام معالجة المهام الإداري المتقدم (Interactive Queue Controls) -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-sm space-y-4">
+                    <h3 class="text-sm font-semibold text-slate-300 flex items-center justify-between">
+                        <span><i class="fa-solid fa-list-check text-emerald-400"></i> لوحة إدارة المهام النشطة والمجدولة</span>
+                        <span id="queue-status-text" class="text-xs bg-slate-950 text-slate-400 px-2 py-0.5 rounded border border-slate-800">قائمة المهام فارغة</span>
+                    </h3>
+                    
+                    <div id="job-queue-container" class="space-y-2">
+                        <!-- تمثيل ديناميكي حي للمهمة النشطة -->
+                        <div class="text-center py-4 text-xs text-slate-500">لا توجد مهام نشطة حالياً في طابور الانتظار.</div>
+                    </div>
+                    
+                    <!-- أزرار الإدارة التفاعلية للمهام -->
+                    <div class="flex items-center justify-end gap-2 text-xs pt-2">
+                        <button id="pause-job-btn" disabled onclick="pauseActiveJob()" class="bg-slate-950 border border-slate-800 text-slate-400 hover:text-white px-3 py-1.5 rounded-lg disabled:opacity-50 transition">
+                            <i class="fa-solid fa-pause"></i> إيقاف مؤقت
+                        </button>
+                        <button id="resume-job-btn" disabled onclick="resumeActiveJob()" class="bg-slate-950 border border-slate-800 text-slate-400 hover:text-white px-3 py-1.5 rounded-lg disabled:opacity-50 transition">
+                            <i class="fa-solid fa-play"></i> استئناف
+                        </button>
+                        <button id="cancel-job-btn" disabled onclick="cancelActiveJob()" class="bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 border border-rose-900/30 px-3 py-1.5 rounded-lg disabled:opacity-50 transition">
+                            <i class="fa-solid fa-ban"></i> إلغاء المهمة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- زر التوليد المركزي -->
+                <button id="generate-btn" onclick="addNewJobToQueue()" class="w-full bg-gradient-to-r from-morocco-green to-emerald-600 hover:from-emerald-600 hover:to-morocco-green text-white font-black py-4 px-6 rounded-2xl shadow-xl shadow-emerald-950/50 transition-all flex items-center justify-center gap-3 text-lg">
+                    <span id="btn-text">إضافة النص لجدول المعالجة والبث الفوري</span>
+                    <i id="btn-icon" class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Mix Board and Controller -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden flex flex-col">
+                    <h3 class="text-sm font-semibold text-slate-300 mb-5 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-morocco-gold"></i>
+                        غرفة التحكم الصوتي والموجات الحقيقية
+                    </h3>
+
+                    <!-- المشغل الصوتي الاحترافي مع محلل الموجات (Visualizer Area) -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 mb-4 flex flex-col items-center justify-center relative min-h-[220px]">
+                        
+                        <!-- محلل الموجات والتردد الحقيقي (Real Web Audio Visualizer) -->
+                        <canvas id="visualizerCanvas" class="w-full h-24 rounded-lg bg-slate-950 border border-slate-900 mb-4 hidden"></canvas>
+
+                        <!-- Empty Sound State -->
+                        <div id="no-audio-state" class="text-center py-6">
+                            <div class="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center mx-auto mb-3 border border-slate-800 text-slate-500">
+                                <i class="fa-solid fa-waveform-lines text-2xl animate-pulse"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-400">محلل التردد الصوتي متوقف</p>
+                            <p class="text-xs text-slate-600 mt-1">ابدأ معالجة النص لعرض نبض الذكاء الاصطناعي الفعلي</p>
+                        </div>
+
+                        <!-- Active Generation Status -->
+                        <div id="generating-state" class="hidden text-center space-y-3 w-full px-4">
+                            <div class="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                            <p id="generating-status-text" class="text-xs text-emerald-400 font-bold">جاري استقبال وبث التدفق الصوتي المباشر...</p>
+                            
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                                <span id="genProgressPercent">0%</span>
+                                <span id="estimatedTimeRemaining">المتبقي المقدر: --:--</span>
+                            </div>
+
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mx-auto">
+                                <div id="gen-progress-bar" class="bg-gradient-to-r from-morocco-green to-emerald-400 h-full w-0 transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Playback Active Deck -->
+                        <div id="audio-player-container" class="hidden w-full text-center space-y-4">
+                            <p id="playing-voice-info" class="text-xs font-semibold text-morocco-gold">صوت أمينة - حماسي وإعلاني</p>
+                            
+                            <div class="flex items-center justify-between gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-900 border border-slate-800 text-slate-300">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span id="track-chunk-progress">الجزء المكتمل: 0 / 0</span>
+                                </span>
+                                <span id="currentPlaybackTime">00:00 / 00:00</span>
+                            </div>
+
+                            <audio id="main-audio" class="hidden"></audio>
+                            
+                            <div class="flex items-center justify-center gap-4">
+                                <button onclick="stopAudioPipeline()" class="w-11 h-11 rounded-full bg-slate-900 hover:bg-slate-850 text-rose-400 flex items-center justify-center text-base transition-all border border-slate-800" title="إيقاف">
+                                    <i class="fa-solid fa-square"></i>
+                                </button>
+                                <button onclick="toggleAudio()" id="play-pause-btn" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center text-xl transition-all shadow-lg shadow-emerald-500/20">
+                                    <i id="play-icon" class="fa-solid fa-play"></i>
+                                </button>
+                                
+                                <div class="relative inline-block text-left" id="downloadDropdownContainer">
+                                    <button onclick="toggleDownloadDropdown()" class="w-11 h-11 rounded-full bg-slate-900 hover:bg-slate-850 text-slate-200 flex items-center justify-center text-base transition-all border border-slate-800" title="تحميل">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                    <div id="downloadDropdown" class="hidden absolute left-0 bottom-12 mt-2 w-36 rounded-xl bg-slate-900 border border-slate-800 shadow-2xl z-50 text-right p-1.5">
+                                        <button onclick="downloadAs('wav')" class="w-full text-right text-xs text-slate-200 hover:bg-slate-800 p-2 rounded-lg flex items-center justify-between">
+                                            <span>WAV فائق الدقة</span>
+                                            <i class="fa-solid fa-file-audio text-emerald-400"></i>
+                                        </button>
+                                        <button onclick="downloadAs('mp3')" class="w-full text-right text-xs text-slate-200 hover:bg-slate-800 p-2 rounded-lg flex items-center justify-between">
+                                            <span>MP3 مضغوط</span>
+                                            <i class="fa-solid fa-file-lines text-blue-400"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chunk Highlighter Screen (With Lazy Rendering) -->
+                    <div class="border border-slate-800 bg-slate-950/60 rounded-2xl p-4 flex flex-col h-[180px]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold text-slate-400 tracking-wider">لوحة التتبع والتزامن اللفظي الحي</span>
+                            <span class="text-[9px] bg-slate-850 px-2 py-0.5 rounded font-mono text-emerald-400">Active</span>
+                        </div>
+                        <div class="flex-1 overflow-y-auto custom-scrollbar text-xs leading-relaxed text-slate-400 space-y-2 select-none" id="highlighterScreen">
+                            سيتم هنا إبراز وتزامن المقطع الذي تتم قراءته عصبياً حالياً.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History / Saved Projects Area -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-sm flex-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-slate-400"></i>
+                            أرشيف المشاريع المحفوظة (IndexedDB)
+                        </h3>
+                        <button onclick="clearAllProjectsFromDB()" class="text-xs text-rose-400 hover:text-rose-300 transition-colors">تفريغ الأرشيف كاملاً</button>
+                    </div>
+
+                    <div id="history-container" class="space-y-3 max-h-48 overflow-y-auto custom-scrollbar">
+                        <div class="text-center py-6 text-xs text-slate-600" id="empty-history-text">
+                            لا توجد أي مشاريع محفوظة في الذاكرة حتى الآن.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: New Project Modal -->
+    <div id="newProjectModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-md w-full space-y-4">
+            <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-folder-plus text-morocco-gold"></i> إنشاء مشروع صوتي جديد</h3>
+            <div class="space-y-2">
+                <label for="newProjTitle" class="text-xs text-slate-400">اسم المشروع:</label>
+                <input type="text" id="newProjTitle" placeholder="مثال: بودكاست الدارجة - الحلقة 1" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeNewProjectModal()" class="text-xs text-slate-400 px-4 py-2 hover:text-white">إلغاء</button>
+                <button onclick="createNewProject()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">إنشاء وحفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: List Projects Modal -->
+    <div id="projectsListModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-lg w-full space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-folder-open text-emerald-400"></i> قائمة مشاريعك المخزنة محلياً</h3>
+                <button onclick="closeProjectsListModal()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div id="projectsListContainer" class="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                <!-- يتم التحميل ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500 bg-slate-950/60 mt-8">
+        <p>© 2026 Ibra.V.O Pro. جميع العمليات محمية وآمنة وتتوافق مع المعايير التجارية للأمن السيبراني.</p>
+    </footer>
+
+    <!-- UI TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl max-w-sm flex items-center gap-3">
+        <div id="toast-icon-bg" class="w-8 h-8 rounded-lg flex items-center justify-center">
+            <i id="toast-icon" class="text-white text-sm"></i>
+        </div>
+        <div>
+            <h5 id="toast-title" class="font-bold text-xs text-white">عنوان التنبيه</h5>
+            <p id="toast-message" class="text-[11px] text-slate-400 mt-0.5">تفاصيل الرسالة هنا</p>
+        </div>
+    </div>
+
+    <!-- تجميع السكريبت المحرك الآمن لغرفة البث والمهام -->
+    <script src="scripts/app.js"></script>
+</body>
+</html>

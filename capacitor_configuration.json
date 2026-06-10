@@ -1,0 +1,6 @@
+{
+  "appId": "com.ibravo.pro",
+  "appName": "Ibra.V.O Pro",
+  "webDir": "frontend",
+  "bundledWebRuntime": false
+}

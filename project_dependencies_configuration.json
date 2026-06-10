@@ -1,0 +1,22 @@
+{
+  "name": "ibra-vo-pro",
+  "version": "2.0.0",
+  "description": "Premium Darija Voice Generation Studio and SaaS Pipeline Engine",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "author": "Ibra.V.O Team",
+  "license": "MIT"
+}

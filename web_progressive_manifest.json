@@ -1,0 +1,16 @@
+{
+  "short_name": "Ibra.V.O Pro",
+  "name": "Ibra.V.O Professional Darija Voice Studio",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3039/3039389.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/index.html",
+  "background_color": "#030712",
+  "theme_color": "#006233",
+  "display": "standalone",
+  "orientation": "portrait"
+}
